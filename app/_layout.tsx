@@ -11,6 +11,14 @@ export default function Layout() {
     <ThemeProvider>
      
       <Stack screenOptions={{ headerShown: false }}>
+        {/* Welcome Screen */}
+        <Stack.Screen
+          name="welcome"
+          options={{
+            headerShown: false,
+          }}
+        />
+
         {/* Authentication Screens */}
         <Stack.Screen
           name="login"
