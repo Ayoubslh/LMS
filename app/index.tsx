@@ -1,25 +1,12 @@
-import { Stack, Link } from 'expo-router';
+import { Redirect } from 'expo-router'
 
-import { View } from 'react-native';
+export default function Index() {
+  // Check if user is authenticated (replace with your auth logic)
+  const isAuthenticated = false // TODO: Replace with actual auth check
 
-import { Button } from '@/components/Button';
-import { Container } from '@/components/Container';
-import { ScreenContent } from '@/components/ScreenContent';
+  if (isAuthenticated) {
+    return <Redirect href="/(tabs)/home" />
+  }
 
-export default function Home() {
-  return (
-    <View className={styles.container}>
-      <Stack.Screen options={{ title: 'Home' }} />
-      <Container>
-        <ScreenContent path="app/index.tsx" title="Home"></ScreenContent>
-        <Link href={{ pathname: '/details', params: { name: 'Dan' } }} asChild>
-          <Button title="Show Details" />
-        </Link>
-      </Container>
-    </View>
-  );
+  return <Redirect href="/login" />
 }
-
-const styles = {
-  container: 'flex flex-1 bg-white',
-};
